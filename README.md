@@ -63,3 +63,67 @@ vehicle-booking-system/
 ├── pom.xml                               # Maven dependencies and WAR build config
 └── target/
     └── vehiclebookingsystem.war          # Packaged deployable WAR archive
+
+### 🔄 System Workflow
+
+1. **Open Booking Page:** The administrator opens the add-booking page.
+2. **Load Options:** The JSP page loads vehicle and location options from MySQL.
+3. **Enter Details:** The administrator enters the booking details.
+4. **Submit Form:** The browser sends a `POST` request to `AddBookingServelet`.
+5. **Validate Input:** The servlet validates the submitted values.
+6. **Execute Query:** `BookingDao` sends a parameterized JDBC query to MySQL.
+7. **Confirm & Redirect:** The system stores the booking and redirects to the booking page with a status message.
+8. **Load Dashboard:** The dashboard loads all bookings using JDBC.
+9. **Manage Records:** The administrator can update or delete a booking.
+10. **Update Database:** The servlet or DAO processes the request and updates the database.
+
+---
+
+### 🗄️ Database Tables
+
+#### `booking`
+Stores booking information:
+- **Booking ID**
+- **Customer email**
+- **Customer mobile number**
+- **Booking date**
+- **Booking time**
+- **Start location**
+- **End location**
+- **Vehicle type**
+- **Created date**
+
+#### `vehicle`
+Stores available vehicle types:
+- **Vehicle ID**
+- **Vehicle name**
+
+#### `locations`
+Stores travel locations:
+- **Location ID**
+- **Location name**
+
+---
+
+### 🏗️ Main Application Components
+
+- 🖥️ **JSP pages** provide the user interface.
+- 🚦 **Servlets** handle browser requests and redirects.
+- 🗃️ **DAO classes** execute database operations.
+- 🧩 **Model classes** represent application data.
+- 🔗 **`DBConnect`** creates MySQL database connections.
+- 🎨 **Bootstrap** provides the responsive dashboard interface.
+- 📦 **Maven** creates a deployable WAR file.
+
+---
+
+### 🚀 Build and Deployment Pipeline
+
+1. **Develop:** Source code is developed in Eclipse or another Java IDE.
+2. **Resolve Dependencies:** Maven resolves Java, Servlet, JSTL, and MySQL dependencies.
+3. **Compile:** Java source files are compiled.
+4. **Package Assets:** JSP, CSS, JavaScript, and images are packaged.
+5. **Build WAR:** Maven creates `target/vehiclebookingsystem.war`.
+6. **Deploy:** The WAR file is deployed to Apache Tomcat.
+7. **Serve:** Tomcat serves the application through a browser.
+8. **Persist Data:** MySQL stores persistent booking data.
